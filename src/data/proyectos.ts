@@ -17,12 +17,12 @@ export interface Proyecto {
   soloCv?: boolean;
 }
 
-// Estado verificado por HTTP y por git el 30-oct-2026 (200 = en vivo).
+// Estado verificado por HTTP y por git el 29-nov-2026 (200 = en vivo).
 export const proyectos: Proyecto[] = [
   {
     nombre: 'YoSoy222',
     descripcion:
-      'Catálogo PWA de velas artesanales (49 productos) para cliente: analítica propia en Supabase + GA4, service worker con versionado de caché validado en CI y headers de seguridad completos en Cloudflare.',
+      'Catálogo PWA de velas artesanales (51 productos) para cliente: analítica propia en Supabase + GA4, service worker con versionado de caché validado en CI y headers de seguridad completos en Cloudflare.',
     stack: ['PWA', 'JavaScript', 'Supabase', 'GA4', 'Cloudflare'],
     url: 'https://yosoy222.com',
     estado: 'linea',
@@ -55,6 +55,14 @@ export const proyectos: Proyecto[] = [
     estado: 'linea',
   },
   {
+    nombre: 'RenderLab',
+    descripcion:
+      'Producto propio en producción: plataforma por membresía de renders de IA y recorridos 360° para proyectos de construcción. Sube un plano en PDF o DXF, genera renders y arma recorridos virtuales con hotspots que se comparten al cliente por enlace.',
+    stack: ['Next.js', 'TypeScript', 'IA de imágenes', 'Docker', 'nginx + túnel'],
+    url: 'https://renderlab.serverjr.uk',
+    estado: 'linea',
+  },
+  {
     nombre: 'Administración de condominios (demo abierta)',
     descripcion:
       'Sistema completo de administración de edificios, corriendo en vivo con un edificio de prueba: cobranza con recibos y morosidad, estado de cuenta por apartamento, comunicados, reservas de áreas comunes e incidencias con seguimiento. Cada condominio va en su propio VPS, con base aislada y permisos por rol (junta, vecino, administración).',
@@ -74,7 +82,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: 'PsicoTarot — Arcanos',
     descripcion:
-      'App Flutter (v2.3.0) con los 78 arcanos, tiradas guiadas, numerología y lectura offline. Publicada como APK firmado.',
+      'App Flutter (v2.8.1) con los 78 arcanos, tiradas guiadas, numerología y lectura offline. Publicada como APK firmado.',
     stack: ['Flutter', 'Dart', 'Android'],
     estado: 'desarrollo',
   },
