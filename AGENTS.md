@@ -73,6 +73,13 @@ npm run preview        # sirve dist/ para revisar local
   **admin nunca** se publica ni en texto ni en comentario HTML ni en `data-*`: es un panel con permisos totales
   abierto a internet. Antes de pushear cualquier cambio del bloque: `grep -o 'directivo@\|inquilino-' <html>`
   (=1 cada uno) y que no exista ningún email de admin en el HTML servido.
+
+- Segundo demo en la home (29-nov-2026): ERP/POS en `https://erp.serverjr.uk` (código en `erp-seychelles`,
+  debianm700). Datos en `src/data/demo.ts` (`demoErp`). Solo se publican cuentas de vista limitada
+  (`cajero.vic1` y `tienda.vic`); las cuentas `admin` y `almacen` central nunca se publican. Verificación:
+  `curl -s https://jsolucionestegnologicas.com/ | grep -c 'cajero.vic1\|tienda.vic'` (1 cada uno) y que
+  `admin1234\|almacen1234` no aparezcan en el HTML servido. Logins validados contra el demo real antes de
+  publicar; si se rotan contraseñas en erp-seychelles, actualizar `demo.ts` en el mismo commit.
 - Las credenciales del demo se validaron contra la app real al publicarlas; si se rotan en el VPS, actualizar
   `src/data/demo.ts` en el mismo commit y volver a probarlas con login real.
 - Verificación del bloque en producción:
