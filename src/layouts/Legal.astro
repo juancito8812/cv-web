@@ -10,15 +10,16 @@ interface Props {
 }
 
 const { titulo, descripcion, ruta, secciones = [] } = Astro.props;
+const rutaCanonica = ruta.endsWith('/') ? ruta : `${ruta}/`;
 const anio = new Date().getFullYear();
 const base = (Astro.site?.toString() ?? 'https://jsolucionestegnologicas.com').replace(/\/$/, '');
 const tituloCompleto = `${titulo} — ${agencia.nombre}`;
 
 const enlaces = [
-  { href: '/legal/aviso-legal', texto: 'Aviso legal' },
-  { href: '/legal/privacidad', texto: 'Privacidad' },
-  { href: '/legal/cookies', texto: 'Cookies' },
-  { href: '/legal/terminos', texto: 'Términos' },
+  { href: '/legal/aviso-legal/', texto: 'Aviso legal' },
+  { href: '/legal/privacidad/', texto: 'Privacidad' },
+  { href: '/legal/cookies/', texto: 'Cookies' },
+  { href: '/legal/terminos/', texto: 'Términos' },
 ];
 ---
 
@@ -30,11 +31,11 @@ const enlaces = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
-    <link rel="canonical" href={`${base}${ruta}`} />
+    <link rel="canonical" href={`${base}${rutaCanonica}`} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:type" content="article" />
-    <meta property="og:url" content={`${base}${ruta}`} />
+    <meta property="og:url" content={`${base}${rutaCanonica}`} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
