@@ -1,7 +1,7 @@
 ---
 import { agencia, serviciosAgencia, agenciaStats } from '../data/agencia';
 import { proyectos } from '../data/proyectos';
-import { demoCondominios } from '../data/demo';
+import { demoCondominios, demoErp } from '../data/demo';
 import '../styles/fonts.css';
 
 const publicos = proyectos.filter((p) => !p.soloCv);
@@ -248,6 +248,37 @@ const anio = new Date().getFullYear();
                 <span class="mono demo-url">{demoCondominios.url.replace(/^https?:\/\//, '')}</span>
                 <ul class="stack demo-stack">
                   {demoCondominios.stack.map((s) => <li>{s}</li>)}
+                </ul>
+              </div>
+            </div>
+          </aside>
+
+          <aside class="demo" data-reveal>
+            <div class="demo-head">
+              <p class="eyebrow"><i class="dot"></i> Demo abierta · ERP {demoErp.nombre}</p>
+              <h3 class="demo-title">Un ERP/POS de distribuidora, funciona en vivo</h3>
+              <p class="demo-desc">{demoErp.descripcion}</p>
+            </div>
+            <div class="demo-body">
+              <div class="demo-creds">
+                <span class="mono dim">Cuentas de prueba</span>
+                {
+                  demoErp.cuentas.map((c) => (
+                    <div class="demo-cred">
+                      <span class="demo-rol">{c.rol}</span>
+                      <span class="demo-detalle">{c.detalle}</span>
+                      <span class="mono demo-dato">{c.usuario}</span>
+                      <span class="mono demo-dato demo-pw">{c.clave}</span>
+                      <span class="demo-detalle">{c.pista}</span>
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="demo-cta">
+                <a class="pill pill-solid" href={demoErp.url} target="_blank" rel="noopener noreferrer">Abrir la demo ↗</a>
+                <span class="mono demo-url">{demoErp.url.replace(/^https?:\/\//, '')}</span>
+                <ul class="stack demo-stack">
+                  {demoErp.stack.map((s) => <li>{s}</li>)}
                 </ul>
               </div>
             </div>
