@@ -80,6 +80,12 @@ npm run preview        # sirve dist/ para revisar local
   `curl -s https://jsolucionestegnologicas.com/ | grep -c 'cajero.vic1\|tienda.vic'` (1 cada uno) y que
   `admin1234\|almacen1234` no aparezcan en el HTML servido. Logins validados contra el demo real antes de
   publicar; si se rotan contraseñas en erp-seychelles, actualizar `demo.ts` en el mismo commit.
+- **URLs con barra final obligatoria (30-nov-2026)**: Pages sirve `/legal/x/` y `/cv/`; la versión sin barra
+  devuelve 301. Canonical, `og:url` y todos los enlaces internos deben llevar la barra final, o Google reporta
+  "página con redirección" y "duplicada sin versión canónica". Verificación:
+  `grep -ro 'href="/\(legal/[a-z-]*\|cv\)"' dist --include=*.html | wc -l` → 0.
+- El sitemap (`src/pages/sitemap.xml.ts`, 6 URLs) debe estar registrado en Search Console
+  (`sc-domain:jsolucionestegnologicas.com`); registrado el 30-nov-2026.
 - Las credenciales del demo se validaron contra la app real al publicarlas; si se rotan en el VPS, actualizar
   `src/data/demo.ts` en el mismo commit y volver a probarlas con login real.
 - Verificación del bloque en producción:
